@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+.DS_Store
+.idea/
+
+# Next.js가 로컬 실행 시 자동 생성하는 파일
+/next-env.d.ts
+/AGENTS.md
