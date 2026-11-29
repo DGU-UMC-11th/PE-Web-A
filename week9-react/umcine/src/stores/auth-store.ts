@@ -3,11 +3,27 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 interface AuthStore {
   accessToken: string | null;
+  loginAttempt: number;
+  beginLogin: () => number;
+  cancelLogin: (attempt: number) => void;
   setAccessToken: (token: string | null) => void;
 }
 
 export const useAuthStore = create<AuthStore>()(persist(
-  set => ({ accessToken: null, setAccessToken: accessToken => set({ accessToken }) }),
+  (set, get) => ({
+    accessToken: null,
+    loginAttempt: 0,
+    beginLogin: () => {
+      const attempt = get().loginAttempt + 1;
+      set({ loginAttempt: attempt });
+      return attempt;
+    },
+    cancelLogin: attempt => {
+      if (get().loginAttempt === attempt) set({ loginAttempt: attempt + 1 });
+    },
+    // 토큰 변경과 로그아웃은 진행 중인 로그인 시도도 무효화한다.
+    setAccessToken: accessToken => set(state => ({ accessToken, loginAttempt: state.loginAttempt + 1 })),
+  }),
   {
     name: 'umcine-auth-store',
     skipHydration: true,

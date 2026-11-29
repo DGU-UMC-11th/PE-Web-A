@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { getMe, login, signup, updateMe } from '../api/members';
@@ -19,7 +20,18 @@ export function useSignupMutation() {
 export function useLoginMutation() {
   const router = useRouter();
   const client = useQueryClient();
-  return useMutation({ mutationFn: login, onSuccess: response => {
+  const ownedAttempt = useRef<number | null>(null);
+  useEffect(() => () => {
+    if (ownedAttempt.current !== null) useAuthStore.getState().cancelLogin(ownedAttempt.current);
+  }, []);
+  return useMutation({ mutationFn: login,
+    onMutate: () => {
+      const attempt = useAuthStore.getState().beginLogin();
+      ownedAttempt.current = attempt;
+      return attempt;
+    },
+    onSuccess: (response, _, attempt) => {
+    if (attempt === undefined || attempt !== useAuthStore.getState().loginAttempt) return;
     if (!response.accessToken) throw new Error('로그인 응답에 토큰이 없어요.');
     useAuthStore.getState().setAccessToken(response.accessToken);
     void client.invalidateQueries({ queryKey: ['members', 'me'] });
