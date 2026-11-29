@@ -75,7 +75,9 @@ public class FavoriteController {
                             value = """
                                     {"isSuccess": false, "code": "MEMBER404_1", "message": "해당 회원을 찾을 수 없습니다.", "result": null}"""))),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(
-                    responseCode = "409", description = "FAVORITE409_1 - 이미 즐겨찾기한 영화 / COMMON4091 - 동시 요청으로 DB 유니크 제약 위반",
+                    responseCode = "409", description = "FAVORITE409_1 - 이미 즐겨찾기한 영화 / "
+                            + "COMMON4091 - 동시 요청으로 사전 검사를 통과했지만 DB UNIQUE(member_id, movie_id) 제약에 걸린 경우 "
+                            + "(DataIntegrityViolationException을 GlobalExceptionHandler가 500 대신 409로 변환)",
                     content = @Content(mediaType = "application/json", examples = {
                             @ExampleObject(name = "FAVORITE409_1 (이미 즐겨찾기)", value = """
                                     {"isSuccess": false, "code": "FAVORITE409_1", "message": "이미 이 영화를 즐겨찾기하셨습니다.", "result": null}"""),
@@ -94,6 +96,12 @@ public class FavoriteController {
                 .body(ApiResponse.created("즐겨찾기를 등록했습니다.", response));
     }
 
+    @Operation(summary = "내 즐겨찾기 목록 조회", description = "로그인한 회원의 즐겨찾기 목록을 최신순으로 조회합니다. 토큰 필요.")
+    @SecurityRequirement(name = SwaggerConfig.BEARER_AUTH)
+    @ApiResponses({
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "COMMON200 - 조회 성공"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "AUTH401_2 - 토큰 없음 / AUTH401_3 - 유효하지 않은 토큰 / AUTH401_4 - 만료된 토큰")
+    })
     @GetMapping("/favorites")
     public ResponseEntity<ApiResponse<List<FavoriteResponse>>> getMyFavorites(
             @RequestAttribute(AuthInterceptor.MEMBER_ID) Long memberId
@@ -102,6 +110,12 @@ public class FavoriteController {
         return ResponseEntity.ok(ApiResponse.ok("내 즐겨찾기 목록을 조회했습니다.", response));
     }
 
+    @Operation(summary = "즐겨찾기 여부 조회", description = "해당 영화를 즐겨찾기했는지 isFavorite로 알려줍니다. 토큰 필요. 즐겨찾기하지 않았어도 200(false)입니다.")
+    @SecurityRequirement(name = SwaggerConfig.BEARER_AUTH)
+    @ApiResponses({
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "COMMON200 - 조회 성공"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "AUTH401_2 - 토큰 없음 / AUTH401_3 - 유효하지 않은 토큰 / AUTH401_4 - 만료된 토큰")
+    })
     @GetMapping("/favorites/{movieId}")
     public ResponseEntity<ApiResponse<FavoriteStatusResponse>> getStatus(
             @RequestAttribute(AuthInterceptor.MEMBER_ID) Long memberId,
@@ -112,6 +126,13 @@ public class FavoriteController {
     }
 
     // 평점 삭제와 마찬가지로 공통 응답 형식을 지키기 위해 204 대신 200 + result null 을 씁니다
+    @Operation(summary = "즐겨찾기 해제", description = "해당 영화를 내 즐겨찾기에서 해제합니다. 토큰 필요. 성공 시 result는 null입니다.")
+    @SecurityRequirement(name = SwaggerConfig.BEARER_AUTH)
+    @ApiResponses({
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "COMMON200 - 해제 성공"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "AUTH401_2 - 토큰 없음 / AUTH401_3 - 유효하지 않은 토큰 / AUTH401_4 - 만료된 토큰"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "FAVORITE404_1 - 즐겨찾기한 영화를 찾을 수 없음")
+    })
     @DeleteMapping("/favorites/{movieId}")
     public ResponseEntity<ApiResponse<Void>> delete(
             @RequestAttribute(AuthInterceptor.MEMBER_ID) Long memberId,
