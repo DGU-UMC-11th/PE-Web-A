@@ -35,7 +35,7 @@ function MovieDetailContent({ movieId }: { movieId: number }) {
   const movie = movieQuery.data;
   return <main className="flex-1">
     <section className="relative flex min-h-[360px] items-end overflow-hidden bg-gray-900 text-white">
-      <MovieImage src={getTmdbBackdropUrl(movie.backdrop_path)} alt="영화 배경" className="absolute inset-0 size-full object-cover object-center" />
+      <MovieImage src={getTmdbBackdropUrl(movie.backdrop_path)} alt="영화 배경" sizes="100vw" className="absolute inset-0 size-full object-cover object-center" />
       <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/25 to-black/10" />
       <div className="relative mx-auto w-full max-w-[1344px] px-8 pb-8 pt-32">
         <Link href="/" className="mb-5 inline-block text-sm text-white/80">← 영화 목록</Link>
