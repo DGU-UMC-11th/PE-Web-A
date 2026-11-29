@@ -14,10 +14,11 @@ public class WebConfig implements WebMvcConfigurer {
     private final AuthInterceptor authInterceptor;
 
     // 5주차 CORS 설정
+    // 9주차: 프론트를 Next.js로 옮기면 주소가 localhost:3000이 되어서 함께 열어 둡니다.
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-                .allowedOrigins("http://localhost:5173")
+                .allowedOrigins("http://localhost:5173", "http://localhost:3000")
                 .allowedMethods("GET", "POST", "PATCH", "DELETE", "OPTIONS")
                 .allowedHeaders("*");
     }
@@ -26,14 +27,19 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(authInterceptor)
-                .addPathPatterns("/**")          // 일단 전부 잠그고
-                .excludePathPatterns(            // 로그인 없이 써야 하는 곳만 열기
+                // 일단 모든 경로를 잠그고
+                .addPathPatterns("/**")
+                // 로그인 없이도 써야 하는 경로만 예외로 열어줍니다
+                .excludePathPatterns(
                         "/auth/**",              // 로그인
                         "/members",              // 회원가입 (POST /members)
                         "/members/nickname/**",  // 닉네임 중복 체크
                         "/members/email/**",     // 이메일 중복 체크
-                        "/members/*/ratings",    // 유저별 평점 조회 (공개)
-                        "/error"                 // 스프링 내부 경로
+                        "/members/*/ratings",    // 유저별 평점 조회 (누구나 볼 수 있는 목록)
+                        "/error",                // 스프링이 내부적으로 쓰는 경로
+                        "/swagger-ui.html",      // Swagger UI로 보내주는 주소
+                        "/swagger-ui/**",        // Swagger UI 화면
+                        "/v3/api-docs/**"        // Swagger UI가 읽어가는 API 문서(JSON)
                 );
     }
 }
