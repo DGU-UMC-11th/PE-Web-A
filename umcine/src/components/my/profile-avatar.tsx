@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Icon } from "@/components/common/icon";
 import { cn } from "@/utils/cn";
 
@@ -20,7 +21,15 @@ export function ProfileAvatar({ imageUrl, className }: ProfileAvatarProps) {
       )}
     >
       {imageUrl ? (
-        <img src={imageUrl} alt="프로필 이미지" className="size-full object-cover" />
+        // 미리보기는 브라우저에서 만든 blob: URL이라 이미지 최적화 서버를 거칠 수 없어 unoptimized로 그린다.
+        <Image
+          src={imageUrl}
+          alt="프로필 이미지"
+          width={80}
+          height={80}
+          unoptimized
+          className="size-full object-cover"
+        />
       ) : (
         <Icon name="person" className="size-9 text-ink" />
       )}

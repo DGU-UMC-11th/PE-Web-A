@@ -1,4 +1,7 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
 import { cn } from "../../utils/cn";
 import { Icon } from "../common/icon";
 import type { TmdbMovie } from "../../api/movies/models";
@@ -26,22 +29,22 @@ function MovieCard({ movie }: MovieCardProps) {
 
   return (
     <article className="relative flex w-full flex-col">
-      <Link
-        to="/movies/$movieId"
-        params={{ movieId: String(movie.id) }}
-        className="flex flex-col"
-      >
+      <Link href={`/movies/${movie.id}`} className="flex flex-col">
         {posterUrl ? (
-  <img
-    src={posterUrl}
-    alt={`${movie.title} 포스터`}
-    className="block aspect-[242/274] w-full rounded-[10px] object-cover"
-  />
-) : (
-  <div className="flex aspect-[242/274] w-full items-center justify-center rounded-[10px] bg-line text-xs text-muted">
-    이미지 없음
-  </div>
-)}
+          // TMDB w500 포스터 원본 비율(2:3). 카드 비율은 class의 aspect로 정하고 object-cover로 자른다.
+          <Image
+            src={posterUrl}
+            alt={`${movie.title} 포스터`}
+            width={500}
+            height={750}
+            sizes="(min-width: 1440px) 242px, (min-width: 1024px) 20vw, (min-width: 768px) 33vw, 50vw"
+            className="block aspect-[242/274] h-auto w-full rounded-[10px] object-cover"
+          />
+        ) : (
+          <div className="flex aspect-[242/274] w-full items-center justify-center rounded-[10px] bg-line text-xs text-muted">
+            이미지 없음
+          </div>
+        )}
         <h3 className="mt-3 text-[15px] font-bold break-keep text-ink">{movie.title}</h3>
         <p className="mt-1 text-xs text-subtle">{movie.release_date}</p>
       </Link>

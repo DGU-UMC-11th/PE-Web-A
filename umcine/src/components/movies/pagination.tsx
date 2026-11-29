@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const arrowButtonClassName =
   "flex size-10 cursor-pointer items-center justify-center rounded-full bg-transparent p-0 disabled:cursor-default disabled:opacity-30";
 
@@ -9,7 +11,7 @@ function Pagination() {
   return (
     <nav className="mt-12 flex items-center justify-center gap-2" aria-label="페이지 이동">
       <button type="button" className={arrowButtonClassName} aria-label="이전 페이지" disabled>
-        <img src="/icons/chevron-left.svg" alt="" className="size-6" />
+        <Image src="/icons/chevron-left.svg" alt="" width={24} height={24} className="size-6" />
       </button>
 
       <button
@@ -21,7 +23,7 @@ function Pagination() {
       </button>
 
       <button type="button" className={arrowButtonClassName} aria-label="다음 페이지" disabled>
-        <img src="/icons/chevron-right.svg" alt="" className="size-6" />
+        <Image src="/icons/chevron-right.svg" alt="" width={24} height={24} className="size-6" />
       </button>
     </nav>
   );

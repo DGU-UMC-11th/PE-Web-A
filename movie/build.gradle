@@ -37,6 +37,11 @@ dependencies {
 	runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.6'
 }
 
+// build/libs에 실행 가능한 bootJar 하나만 생기도록 plain jar 생성을 끕니다 (Dockerfile에서 *.jar로 복사)
+tasks.named('jar') {
+	enabled = false
+}
+
 tasks.named('test') {
 	useJUnitPlatform()
 }
