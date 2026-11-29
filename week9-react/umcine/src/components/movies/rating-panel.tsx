@@ -15,15 +15,19 @@ export function RatingPanel({ movieId }: { movieId: number }) {
   const token = useAuthStore(state => state.accessToken);
   const me = useMe();
   const memberId = getMemberId(me.data, token);
-  const ratings = useQuery({ queryKey: ['ratings', memberId], queryFn: ({ signal }) => getRatings(memberId!, signal), enabled: Boolean(token && me.isSuccess && memberId) });
+  const ratings = useQuery({ queryKey: ['ratings', memberId], queryFn: ({ signal }) => getRatings(memberId!, signal), enabled: Boolean(token && me.data && memberId) });
   if (!token) return <section><h2 className="text-xl font-bold">내 평점</h2><p className="mt-3 text-sm"><Link href="/login" className="text-blue-700 underline">로그인</Link>하고 별점과 후기를 남겨보세요.</p></section>;
-  if (me.isError) return <section><ErrorNotice error={me.error} /><button onClick={() => void me.refetch()}>다시 시도</button></section>;
-  if (me.isPending) return <p role="status">내 정보를 불러오는 중이에요.</p>;
+  if (!me.data && me.isError) return <section><ErrorNotice error={me.error} /><button onClick={() => void me.refetch()}>다시 시도</button></section>;
+  if (!me.data && me.isPending) return <p role="status">내 정보를 불러오는 중이에요.</p>;
   if (!memberId) return <p role="alert">회원 번호를 확인할 수 없어 평점을 불러오지 못했어요. 서버의 내 정보 응답을 확인해 주세요.</p>;
-  if (ratings.isPending) return <p role="status">내 평점을 불러오는 중이에요.</p>;
-  if (ratings.isError) return <section><ErrorNotice error={ratings.error} /><button onClick={() => void ratings.refetch()} className={secondaryButton}>다시 시도</button></section>;
-  const rating = ratings.data.find(item => item.movieId === movieId);
-  return <RatingForm key={`${memberId}:${movieId}:${rating?.ratingId ?? 'new'}`} movieId={movieId} memberId={memberId} rating={rating} />;
+  if (!ratings.data && ratings.isPending) return <p role="status">내 평점을 불러오는 중이에요.</p>;
+  if (!ratings.data && ratings.isError) return <section><ErrorNotice error={ratings.error} /><button onClick={() => void ratings.refetch()} className={secondaryButton}>다시 시도</button></section>;
+  const rating = ratings.data?.find(item => item.movieId === movieId);
+  return <>
+    <RatingForm key={`${memberId}:${movieId}:${rating?.ratingId ?? 'new'}`} movieId={movieId} memberId={memberId} rating={rating} />
+    {me.isError && <><ErrorNotice error={me.error} /><button type="button" onClick={() => void me.refetch()} className={secondaryButton}>내 정보 다시 시도</button></>}
+    {ratings.isError && <><ErrorNotice error={ratings.error} /><button type="button" onClick={() => void ratings.refetch()} className={secondaryButton}>평점 다시 시도</button></>}
+  </>;
 }
 
 /** 생성·수정·삭제가 성공하면 회원 평점 캐시를 무효화한다. 실패한 입력은 그대로 남긴다. */
@@ -37,6 +41,11 @@ function RatingForm({ movieId, memberId, rating }: { movieId: number; memberId: 
     mutationFn: (action: { type: 'save'; body: RatingInput } | { type: 'delete' }) => action.type === 'delete'
       ? deleteRating(rating!.ratingId)
       : rating ? updateRating(rating.ratingId, action.body) : createRating({ movieId, ...action.body }),
+    // 서버 저장 후 응답만 실패한 경우에도 실제 평점을 확인한다.
+    onError: async () => {
+      if (token !== useAuthStore.getState().accessToken) return;
+      await client.invalidateQueries({ queryKey: ['ratings', memberId] });
+    },
     onSuccess: async (_, action) => {
       if (token !== useAuthStore.getState().accessToken) return;
       setMessage(action.type === 'delete' ? '평점을 삭제했어요.' : '평점을 저장했어요.');
