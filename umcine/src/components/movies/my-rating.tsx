@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getMe } from "../../api/members/me";
@@ -78,7 +78,7 @@ export function MyRating({ movieId }: MyRatingProps) {
 
   if (!accessToken) {
     return (
-      <Link to="/login" className="text-sm underline">
+      <Link href="/login" className="text-sm underline">
         로그인하고 평점 남기기
       </Link>
     );

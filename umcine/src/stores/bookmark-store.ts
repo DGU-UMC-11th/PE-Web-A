@@ -20,9 +20,7 @@ export const useBookmarkStore = create<BookmarkStore>()(
     {
       name: "umcine-bookmark-store",
       storage: createJSONStorage(() => localStorage),
-      partialize: (state) => ({
-        bookmarkedMovieIds: state.bookmarkedMovieIds,
-      }),
+      skipHydration: true,
     },
   ),
 );

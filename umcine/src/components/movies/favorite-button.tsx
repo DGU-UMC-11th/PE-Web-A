@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { addFavorite, getFavoriteStatus, removeFavorite } from "../../api/favorites";
 import { useAuthStore } from "../../stores/auth-store";
@@ -36,7 +36,7 @@ export function FavoriteButton({ movieId }: FavoriteButtonProps) {
 
   if (!accessToken) {
     return (
-      <Link to="/login" className="text-sm underline">
+      <Link href="/login" className="text-sm underline">
         로그인하고 즐겨찾기하기
       </Link>
     );

@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import type { TmdbMovieListItem } from "../../api/movies/models";
 import { getTmdbPosterUrl } from "../../utils/movies/tmdb-image";
 import { BookmarkButton } from "../bookmark-button";
@@ -11,7 +11,7 @@ interface MovieCardProps {
 export function MovieCard({ movie }: MovieCardProps) {
   return (
     <article className="relative overflow-hidden rounded-[10px] bg-white shadow">
-      <Link to="/movies/$movieId" params={{ movieId: String(movie.id) }}>
+      <Link href={`/movies/${movie.id}`}>
         <MovieImage
           src={getTmdbPosterUrl(movie.poster_path)}
           alt={`${movie.title} 포스터`}
