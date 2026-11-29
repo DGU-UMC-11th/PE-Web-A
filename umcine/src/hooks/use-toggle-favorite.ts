@@ -1,4 +1,4 @@
-import { useNavigate } from "@tanstack/react-router";
+import { useRouter } from "next/navigation";
 import { useCreateFavoriteMutation } from "@/hooks/use-create-favorite-mutation";
 import { useDeleteFavoriteMutation } from "@/hooks/use-delete-favorite-mutation";
 import { useAuthStore } from "@/stores/auth-store";
@@ -10,14 +10,14 @@ import { useAuthStore } from "@/stores/auth-store";
  */
 export function useToggleFavorite(movieId: number, isFavorite: boolean | undefined) {
   const accessToken = useAuthStore((state) => state.accessToken);
-  const navigate = useNavigate();
+  const router = useRouter();
   const createFavoriteMutation = useCreateFavoriteMutation();
   const deleteFavoriteMutation = useDeleteFavoriteMutation();
   const isPending = createFavoriteMutation.isPending || deleteFavoriteMutation.isPending;
 
   const toggleFavorite = () => {
     if (!accessToken) {
-      navigate({ to: "/login" });
+      router.push("/login");
       return;
     }
     // 현재 상태를 아직 모르거나 요청 중이면 무시한다.

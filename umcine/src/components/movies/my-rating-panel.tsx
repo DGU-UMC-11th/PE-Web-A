@@ -1,5 +1,7 @@
+"use client";
+
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { Icon } from "@/components/common/icon";
 import { useDeleteRatingMutation } from "@/hooks/use-delete-rating-mutation";
 import { useMemberId } from "@/hooks/use-member-id";
@@ -72,7 +74,7 @@ export function MyRatingPanel({ movieId }: MyRatingPanelProps) {
       {!isLoggedIn ? (
         <p className="text-xs/[14px] text-muted">
           로그인 후 평점을 남길 수 있어요.{" "}
-          <Link to="/login" className="font-bold text-brand">
+          <Link href="/login" className="font-bold text-brand">
             로그인
           </Link>
         </p>

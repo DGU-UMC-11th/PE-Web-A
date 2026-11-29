@@ -1,11 +1,17 @@
+server:
+  port: ${PORT:8080}
+  shutdown: graceful # SIGTERM을 받으면 새 요청은 막고 처리 중인 요청을 끝낸 뒤 종료합니다
+
 spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 20s # 처리 중인 요청을 기다려주는 최대 시간
   datasource:
-    url: jdbc:mysql://localhost:3306/umc_movie
-    username: root
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:umc_movie}
+    username: ${DB_USER:root}
     password: ${DB_PASSWORD}
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: ${DDL_AUTO:validate}
     open-in-view: false
 
 jwt:
