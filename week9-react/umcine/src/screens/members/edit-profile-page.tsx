@@ -10,7 +10,10 @@ import { AuthCard, Field, ErrorNotice, primaryButton, secondaryButton } from '..
 /** 회원 조회가 끝난 뒤 현재 닉네임으로 편집 폼을 초기화한다. */
 export function EditProfilePage() {
   const me = useMe();
-  return <AuthCard title="내 정보 수정">{me.isPending ? <p role="status">내 정보를 불러오는 중이에요.</p> : me.isError ? <><ErrorNotice error={me.error} /><button onClick={() => void me.refetch()} className={secondaryButton}>다시 시도</button></> : <ProfileForm member={me.data} />}</AuthCard>;
+  return <AuthCard title="내 정보 수정">
+    {me.data ? <ProfileForm member={me.data} /> : me.isPending ? <p role="status">내 정보를 불러오는 중이에요.</p> : null}
+    {me.isError && <><ErrorNotice error={me.error} /><button type="button" onClick={() => void me.refetch()} className={secondaryButton}>다시 시도</button></>}
+  </AuthCard>;
 }
 
 /** 닉네임 변경 결과를 공통 회원 캐시에 반영한다. */
