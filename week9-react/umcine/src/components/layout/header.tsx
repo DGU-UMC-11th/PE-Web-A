@@ -18,7 +18,7 @@ export function Header() {
   return (
     <header className="bg-white font-[Pretendard,Arial,sans-serif] text-[#17191e]">
       <div className="mx-auto flex min-h-[91px] max-w-[1440px] flex-wrap items-center justify-between gap-4 px-6 py-6 lg:flex-nowrap lg:px-20">
-        <div className="flex items-center gap-[42px]">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-[42px] gap-y-5 lg:flex-nowrap">
           <Link href="/" className="flex shrink-0 items-center gap-[10px]" aria-label="UMCine 홈">
             <span className="flex size-8 items-center justify-center rounded-lg border-2 border-[#17191e]">
               <img src="/icons/movie.svg" alt="" className="size-6" />
