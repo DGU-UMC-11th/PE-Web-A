@@ -1,9 +1,8 @@
+"use client";
+
 import { FavoriteStatus } from "../../components/movies/favorite-status"; // 현재 즐겨찾기 조회 화면 함수 가져옴.
 import { MovieRating } from "../../components/movies/movie-rating";
-import {
-  Link,
-  useParams,
-} from "@tanstack/react-router";
+import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { isHTTPError } from "ky";
 import { getMovieDetail } from "../../api/movies/get-movie-detail";
@@ -25,11 +24,7 @@ function getMovieDetailErrorMessage(
   return "영화 정보를 불러오지 못했어요.";
 }
 
-export function MovieDetailPage() {
-  const { movieId: movieIdParam } = useParams({
-    from: "/movies/$movieId",
-  });
-
+export function MovieDetailPage({ movieIdParam }: { movieIdParam: string }) {
   const movieId = Number(movieIdParam);
 
   const isValidMovieId =
@@ -46,7 +41,7 @@ export function MovieDetailPage() {
     return (
       <main style={{ padding: "24px" }}>
         <p>올바르지 않은 영화 번호예요.</p>
-        <Link to="/">영화 목록으로 돌아가기</Link>
+        <Link href="/">영화 목록으로 돌아가기</Link>
       </main>
     );
   }
@@ -77,7 +72,7 @@ export function MovieDetailPage() {
         </button>
 
         <p>
-          <Link to="/">영화 목록으로 돌아가기</Link>
+          <Link href="/">영화 목록으로 돌아가기</Link>
         </p>
       </main>
     );
@@ -89,7 +84,7 @@ export function MovieDetailPage() {
     return (
       <main style={{ padding: "24px" }}>
         <p>영화 정보가 없어요.</p>
-        <Link to="/">영화 목록으로 돌아가기</Link>
+        <Link href="/">영화 목록으로 돌아가기</Link>
       </main>
     );
   }
@@ -122,7 +117,7 @@ export function MovieDetailPage() {
       }}
     >
       <nav style={{ marginBottom: "20px" }}>
-        <Link to="/">영화 목록으로 돌아가기</Link>
+        <Link href="/">영화 목록으로 돌아가기</Link>
       </nav>
 
       {backdropUrl ? (

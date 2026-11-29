@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { useMeQuery } from "../../hooks/use-me-query";
 
 export function Header() {
@@ -6,10 +8,10 @@ export function Header() {
 
   return (
     <header>
-      <Link to="/">영화</Link>
-      <Link to="/search">검색</Link>
+      <Link href="/">영화</Link>
+      <Link href="/search">검색</Link>
       {!accessToken ? (
-        <Link to="/login">로그인</Link>
+        <Link href="/login">로그인</Link>
       ) : meQuery.isLoading ? (
         <span
           role="status"
@@ -17,7 +19,7 @@ export function Header() {
           className="inline-block h-10 w-24 animate-pulse rounded-lg bg-gray-200"
         />
       ) : (
-        <Link to="/mypage">마이페이지</Link>
+        <Link href="/mypage">마이페이지</Link>
       )}
     </header>
   );

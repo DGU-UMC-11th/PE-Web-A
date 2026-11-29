@@ -1,4 +1,7 @@
-﻿import { Link, useNavigate } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, type ReactNode, type SubmitEvent } from "react";
 import type { MemberInfo } from "../../api/members/me";
 import { useMeQuery } from "../../hooks/use-me-query";
@@ -19,7 +22,7 @@ function ProfileLayout({
     <AccountLayout title={title}>
       {!accessToken ? (
         <p className="signup-login">
-          <Link to="/login">
+          <Link href="/login">
             <span>로그인</span>
           </Link>
         </p>
@@ -35,7 +38,7 @@ function ProfileLayout({
 }
 
 export function MyPage() {
-  const navigate = useNavigate();
+  const router = useRouter();
 
   return (
     <ProfileLayout title="내 정보">
@@ -58,7 +61,7 @@ export function MyPage() {
           <button
             className="signup-submit"
             type="button"
-            onClick={() => void navigate({ to: "/mypage/edit" })}
+            onClick={() => router.push("/mypage/edit")}
           >
             내 정보 수정
           </button>
@@ -78,7 +81,7 @@ export function MyPageEdit() {
 }
 
 function ProfileEditForm({ profile }: { profile: MemberInfo }) {
-  const navigate = useNavigate();
+  const router = useRouter();
   const updateMeMutation = useUpdateMeMutation();
   const [nicknameInput, setNicknameInput] = useState(profile.nickname);
   const nickname = nicknameInput.trim();
@@ -90,7 +93,7 @@ function ProfileEditForm({ profile }: { profile: MemberInfo }) {
     if (!canSubmit || updateMeMutation.isPending) return;
 
     updateMeMutation.mutate({ nickname }, {
-      onSuccess: () => void navigate({ to: "/mypage" }),
+      onSuccess: () => router.push("/mypage"),
     });
   }
 
@@ -143,7 +146,7 @@ function ProfileEditForm({ profile }: { profile: MemberInfo }) {
       </form>
 
       <p className="signup-login">
-        <Link to="/mypage">
+        <Link href="/mypage">
           <span>취소</span>
         </Link>
       </p>

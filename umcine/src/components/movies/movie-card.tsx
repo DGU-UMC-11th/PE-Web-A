@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import type { Movie } from "../../types/movie";
 import { Bookmark } from "lucide-react";
 import { cn } from "../../utils/cn";
@@ -21,8 +23,7 @@ export default function MovieCard({ movie }: MovieCardProps) {
     <article className="overflow-hidden rounded-[10px] bg-white">
       <div className="poster-wrapper">
         <Link
-          to="/movies/$movieId"
-          params={{ movieId: String(movie.id) }}
+          href={`/movies/${movie.id}`}
         >
           <img
             className="movie-poster"

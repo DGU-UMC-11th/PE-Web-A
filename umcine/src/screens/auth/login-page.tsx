@@ -1,4 +1,6 @@
-﻿import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { useState, type SubmitEvent } from "react";
 import { useLoginMutation } from "../../hooks/use-login-mutation";
 import { AccountLayout } from "./account-layout";
@@ -62,7 +64,7 @@ export function LoginPage() {
 
       <p className="signup-login">
         아직 계정이 없으신가요?{" "}
-        <Link to="/signup">
+        <Link href="/signup">
           <span>회원가입</span>
         </Link>
       </p>

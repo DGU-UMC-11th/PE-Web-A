@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { useState, type SubmitEvent } from "react";
 import { checkEmailDuplicate } from "../../api/members/check-email-duplicate";
 import { checkNicknameDuplicate } from "../../api/members/check-nickname-duplicate";
@@ -228,7 +230,7 @@ export function SignupPage() {
 
         <p className="signup-login">
           이미 계정이 있으신가요?{" "}
-          <Link to="/login">
+          <Link href="/login">
             <span>로그인</span>
           </Link>
         </p>

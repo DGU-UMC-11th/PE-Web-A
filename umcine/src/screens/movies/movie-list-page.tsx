@@ -1,48 +1,25 @@
+"use client";
+
 
 import { useState } from "react";
-import {
-  Link,
-  useNavigate,
-  useSearch,
-} from "@tanstack/react-router";
+import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { searchMovies } from "../../api/movies/search-movies";
+import { getMovies } from "../../api/movies/get-movies";
 import { getTmdbPosterUrl } from "../../utils/movies/tmdb-image";
 
-export function SearchPage() {
-  const { query } = useSearch({ from: "/search" });
-  const normalizedQuery = query?.trim() ?? "";
+export function MovieListPage() {
+  const [page, setPage] = useState(1);
 
-  const navigate = useNavigate({ from: "/search" });
-
-  const [inputValue, setInputValue] = useState(normalizedQuery);
-  const [previousQuery, setPreviousQuery] = useState(normalizedQuery);
-
-  if (previousQuery !== normalizedQuery) {
-    setPreviousQuery(normalizedQuery);
-    setInputValue(normalizedQuery);
-  }
-
-  const searchQuery = useQuery({
-    queryKey: [
-      "movies",
-      "search",
-      { query: normalizedQuery },
-    ],
-    queryFn: () =>
-      searchMovies({ query: normalizedQuery }),
-    enabled: normalizedQuery.length > 0,
+  const moviesQuery = useQuery({
+    queryKey: ["movies", "list", { page }],
+    queryFn: () => getMovies({ page }),
   });
 
-  const searchResults = searchQuery.data?.results ?? [];
+  const movies = moviesQuery.data?.results ?? [];
+  const totalPages = moviesQuery.data?.total_pages ?? 0;
 
-  const handleSearch = (event: React.FormEvent) => {
-    event.preventDefault();
-
-    void navigate({
-      to: "/search",
-      search: { query: inputValue.trim() },
-    });
+  const handlePageChange = (nextPage: number) => {
+    setPage(nextPage);
   };
 
   return (
@@ -53,69 +30,46 @@ export function SearchPage() {
         margin: "auto",
       }}
     >
-      <h1>영화 검색</h1>
+      <header style={{ marginBottom: "24px" }}>
+        <h1>UMCine</h1>
 
-      <nav style={{ marginBottom: "24px" }}>
-        <Link to="/">인기 영화로 돌아가기</Link>
-      </nav>
+        <nav style={{ display: "flex", gap: "20px" }}>
+          <Link href="/">인기 영화</Link>
+          <Link href="/search">
+            영화 검색
+          </Link>
+        </nav>
+      </header>
 
-      <form
-        onSubmit={handleSearch}
-        style={{
-          display: "flex",
-          gap: "10px",
-          marginBottom: "30px",
-        }}
-      >
-        <input
-          name="query"
-          value={inputValue}
-          onChange={(event) =>
-            setInputValue(event.target.value)
-          }
-          placeholder="영화 제목을 입력하세요."
-          style={{
-            flex: 1,
-            padding: "12px",
-            border: "1px solid #aaa",
-            borderRadius: "6px",
-          }}
-        />
+      <h2>인기 영화 목록</h2>
 
-        <button type="submit">검색</button>
-      </form>
-
-      {!normalizedQuery ? (
-        <p>검색어를 입력해 주세요.</p>
-      ) : searchQuery.isLoading ? (
-        <p>검색 결과를 불러오는 중이에요.</p>
-      ) : searchQuery.isError ? (
+      {moviesQuery.isPending ? (
+        <p>영화 목록을 불러오는 중이에요.</p>
+      ) : moviesQuery.isError ? (
         <div>
-          <p>{searchQuery.error.message}</p>
+          <p>{moviesQuery.error.message}</p>
           <button
             onClick={() => {
-              void searchQuery.refetch();
+              void moviesQuery.refetch();
             }}
           >
             다시 시도
           </button>
         </div>
-      ) : searchQuery.isSuccess &&
-        searchResults.length === 0 ? (
-        <p>검색 결과가 없어요.</p>
+      ) : movies.length === 0 ? (
+        <p>표시할 영화가 없어요.</p>
       ) : (
         <>
-          <h2>"{normalizedQuery}" 검색 결과</h2>
-
           <div
             style={{
               display: "grid",
               gridTemplateColumns:
                 "repeat(auto-fill, minmax(180px, 1fr))",
               gap: "20px",
+              marginTop: "20px",
             }}
           >
-            {searchResults.map((movie) => {
+            {movies.map((movie) => {
               const posterUrl = getTmdbPosterUrl(
                 movie.poster_path
               );
@@ -123,8 +77,7 @@ export function SearchPage() {
               return (
                 <Link
                   key={movie.id}
-                  to="/movies/$movieId"
-                  params={{ movieId: String(movie.id) }}
+                  href={`/movies/${movie.id}`}
                   style={{
                     textDecoration: "none",
                     color: "inherit",
@@ -172,6 +125,38 @@ export function SearchPage() {
               );
             })}
           </div>
+
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: "16px",
+              marginTop: "30px",
+            }}
+          >
+            <button
+              disabled={page === 1}
+              onClick={() =>
+                handlePageChange(Math.max(1, page - 1))
+              }
+            >
+              이전
+            </button>
+
+            <span>
+              {page} / {totalPages}
+            </span>
+
+            <button
+              disabled={page >= totalPages}
+              onClick={() =>
+                handlePageChange(page + 1)
+              }
+            >
+              다음
+            </button>
+          </div>
         </>
       )}
 
@@ -188,7 +173,6 @@ export function SearchPage() {
         >
           TMDB
         </a>
-
         <p style={{ fontSize: "12px" }}>
           This product uses the TMDB API but is
           not endorsed or certified by TMDB.
@@ -198,4 +182,4 @@ export function SearchPage() {
   );
 }
 
-export default SearchPage;
+export default MovieListPage;

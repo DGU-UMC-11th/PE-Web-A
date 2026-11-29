@@ -1,6 +1,7 @@
 const BOOKMARK_STORAGE_KEY = "umcine-bookmarks";
 
 export function readBookmarkIds(): number[] {
+  if (typeof window === "undefined") return [];
   const storedValue = localStorage.getItem(BOOKMARK_STORAGE_KEY);
   if (!storedValue) return [];
 
@@ -20,5 +21,6 @@ export function readBookmarkIds(): number[] {
 }
 
 export function saveBookmarkIds(movieIds: number[]) {
+  if (typeof window === "undefined") return;
   localStorage.setItem(BOOKMARK_STORAGE_KEY, JSON.stringify(movieIds));
 }

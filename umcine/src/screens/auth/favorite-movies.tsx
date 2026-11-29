@@ -1,5 +1,7 @@
+"use client";
+
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { favoriteListKey, getFavorites } from "../../api/favorites/favorites";
 
 export function FavoriteMovies() {
@@ -25,7 +27,7 @@ export function FavoriteMovies() {
         <ul>
           {favorites.data.map(({ movieId, title }) => (
             <li key={movieId}>
-              <Link to="/movies/$movieId" params={{ movieId: String(movieId) }}>
+              <Link href={`/movies/${movieId}`}>
                 {title || `영화 #${movieId}`}
               </Link>
             </li>

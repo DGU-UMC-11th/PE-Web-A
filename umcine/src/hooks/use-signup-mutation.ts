@@ -1,9 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+import { useRouter } from "next/navigation";
 import { signup } from "../api/members/signup";
 
 export function useSignupMutation() {
-  const navigate = useNavigate();
+  const router = useRouter();
 
   return useMutation({
     mutationFn: signup,
@@ -15,7 +15,7 @@ export function useSignupMutation() {
             : "회원가입에 실패했어요."),
       );
       if (response.isSuccess) {
-        void navigate({ to: "/login" });
+        router.push("/login");
       }
     },
     onError: () => {
