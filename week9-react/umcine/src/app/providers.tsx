@@ -16,7 +16,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
    void client.cancelQueries(filters);
    client.removeQueries(filters);
   });
-  void Promise.resolve(useAuthStore.persist.rehydrate()).then(() => setReady(true));
+  void Promise.resolve(useAuthStore.persist?.rehydrate()).then(() => setReady(true));
   return unsubscribe;
  }, [client]);
  return <QueryClientProvider client={client}><AuthReady.Provider value={ready}>{children}</AuthReady.Provider></QueryClientProvider>;
