@@ -2,6 +2,7 @@ package com.umc.movie.config;
 
 import com.umc.movie.interceptor.AuthInterceptor;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
@@ -13,12 +14,17 @@ public class WebConfig implements WebMvcConfigurer {
 
     private final AuthInterceptor authInterceptor;
 
+    // 10주차: 배포한 프론트 주소. 운영에서는 FRONTEND_ORIGIN 환경변수로 받아요.
+    @Value("${cors.frontend-origin:http://localhost:3000}")
+    private String frontendOrigin;
+
     // 5주차 CORS 설정
-    // 9주차: 프론트를 Next.js로 옮기면 주소가 localhost:3000이 되어서 함께 열어 둡니다.
+    // 9주차: Next.js 개발 서버(localhost:3000) 추가
+    // 10주차: 배포한 프론트 주소(frontendOrigin) 추가
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-                .allowedOrigins("http://localhost:5173", "http://localhost:3000")
+                .allowedOrigins("http://localhost:5173", "http://localhost:3000", frontendOrigin)
                 .allowedMethods("GET", "POST", "PATCH", "DELETE", "OPTIONS")
                 .allowedHeaders("*");
     }

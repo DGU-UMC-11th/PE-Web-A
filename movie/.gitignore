@@ -35,3 +35,7 @@ out/
 
 ### VS Code ###
 .vscode/
+
+# 10주차: AWS 키와 DB 구조 파일은 올리지 않아요
+*.pem
+*.sql
