@@ -41,7 +41,7 @@ export function MovieListPage() {
         </nav>
       </header>
 
-      <h2>인기 영화 목록</h2>
+      <h2>지금 인기 있는 영화</h2>
 
       {moviesQuery.isPending ? (
         <p>영화 목록을 불러오는 중이에요.</p>
