@@ -4,10 +4,7 @@ import type { TmdbMovieDetail } from "./models";
 type GetMovieDetailResponse = TmdbMovieDetail;
 
 function getMovieDetail(movieId: number) {
-  return getTmdbClient()
-    .get(`movie/${movieId}`, {
-      searchParams: { language: "ko-KR" },
-    })
+  return getTmdbClient().get(`movie/${movieId}`)
     .json<GetMovieDetailResponse>();
 }
 

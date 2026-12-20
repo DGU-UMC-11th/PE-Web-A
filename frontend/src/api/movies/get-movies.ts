@@ -10,7 +10,7 @@ type GetMoviesResponse = TmdbMovieListResponse;
 function getMovies({ page = 1 }: GetMoviesRequest = {}) {
   return getTmdbClient()
     .get("movie/popular", {
-      searchParams: { language: "ko-KR", page },
+      searchParams: { page },
     })
     .json<GetMoviesResponse>();
 }

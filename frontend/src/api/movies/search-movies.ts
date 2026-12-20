@@ -13,8 +13,6 @@ function searchMovies({ query, page = 1 }: SearchMoviesRequest) {
     .get("search/movie", {
       searchParams: {
         query,
-        language: "ko-KR",
-        include_adult: false,
         page,
       },
     })
