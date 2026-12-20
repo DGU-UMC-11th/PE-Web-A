@@ -93,7 +93,7 @@ pnpm dev
 | 기존 변수 | Next.js 변수 |
 | --- | --- |
 | `VITE_TMDB_API_BASE_URL` | `NEXT_PUBLIC_TMDB_API_BASE_URL` |
-| `VITE_TMDB_ACCESS_TOKEN` | `NEXT_PUBLIC_TMDB_ACCESS_TOKEN` |
+| `VITE_TMDB_ACCESS_TOKEN` | `TMDB_ACCESS_TOKEN` |
 | `VITE_API_BASE_URL` | `NEXT_PUBLIC_API_BASE_URL` |
 
 `pnpm dev`는 기존 Spring Boot CORS 설정에 맞춰 `http://localhost:5173`에서 실행합니다. `frontend/`에서 `pnpm build`로 프로덕션 번들을 만들고, `pnpm lint`로 ESLint를 실행합니다. `NEXT_PUBLIC_*` 값은 클라이언트 번들에 포함되므로 배포 환경에서는 빌드 전에 설정합니다.
